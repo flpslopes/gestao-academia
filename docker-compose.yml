@@ -1,0 +1,14 @@
+services:
+  fitcore:
+    image: node:24-alpine
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - fitcore-data:/app/data
+    command: node src/server.js
+    environment:
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+volumes:
+  fitcore-data:
