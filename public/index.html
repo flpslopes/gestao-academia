@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitCore — Gestão para Academias</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<section id="login-view" class="login">
+  <form id="login-form" class="card">
+    <h1>💪 FitCore</h1><p>Sistema de Gestão para Academias</p>
+    <label>E-mail <input name="email" type="email" value="admin@fitcore.dev" required></label>
+    <label>Senha <input name="senha" type="password" value="Admin123" required></label>
+    <button>Entrar</button><p id="login-erro" class="erro"></p>
+    <small>Demo: admin@fitcore.dev / Admin123</small>
+  </form>
+</section>
+
+<div id="app-view" hidden>
+  <aside>
+    <h1>💪 FitCore</h1>
+    <p id="usuario-info"></p>
+    <nav>
+      <button data-view="dashboard">Dashboard</button>
+      <button data-view="alunos">Alunos</button>
+      <button data-view="financeiro">Financeiro</button>
+      <button data-view="aulas">Aulas</button>
+      <button data-view="checkin">Check-in</button>
+      <button data-view="equipamentos">Equipamentos</button>
+    </nav>
+    <button id="logout">Sair</button>
+  </aside>
+  <main>
+    <p id="feedback" class="feedback"></p>
+
+    <section data-panel="dashboard">
+      <h2>Dashboard</h2><div id="metricas" class="grid"></div>
+      <h3>Próximas aulas</h3><div id="proximas-aulas"></div>
+      <p><a href="#" id="csv-alunos">Exportar alunos (CSV)</a> ·
+         <a href="#" id="csv-financeiro">Exportar financeiro (CSV)</a></p>
+    </section>
+
+    <section data-panel="alunos" hidden>
+      <h2>Alunos</h2>
+      <form id="form-aluno" class="inline">
+        <input name="nome" placeholder="Nome" required>
+        <input name="email" type="email" placeholder="E-mail" required>
+        <input name="telefone" placeholder="Telefone">
+        <input name="objetivo" placeholder="Objetivo">
+        <button>Cadastrar aluno</button>
+      </form>
+      <input id="busca-aluno" placeholder="Buscar aluno...">
+      <div id="lista-alunos"></div>
+    </section>
+
+    <section data-panel="financeiro" hidden>
+      <h2>Financeiro</h2>
+      <form id="form-cobranca" class="inline">
+        <input name="aluno_id" type="number" placeholder="ID do aluno" required>
+        <input name="plano_id" type="number" placeholder="ID do plano">
+        <input name="valor" type="number" step="0.01" placeholder="Valor">
+        <input name="vencimento" type="date" required>
+        <button>Gerar cobrança</button>
+      </form>
+      <div id="lista-planos"></div><div id="lista-cobrancas"></div>
+    </section>
+
+    <section data-panel="aulas" hidden>
+      <h2>Aulas</h2>
+      <form id="form-aula" class="inline">
+        <input name="titulo" placeholder="Título" required>
+        <input name="sala" placeholder="Sala" required>
+        <input name="inicio" type="datetime-local" required>
+        <input name="fim" type="datetime-local" required>
+        <input name="capacidade" type="number" placeholder="Capacidade" required>
+        <button>Agendar aula</button>
+      </form>
+      <div id="lista-aulas"></div>
+    </section>
+
+    <section data-panel="checkin" hidden>
+      <h2>Check-in</h2>
+      <form id="form-checkin" class="inline">
+        <input name="aluno_id" type="number" placeholder="ID do aluno" required>
+        <button>Registrar presença</button>
+      </form>
+      <div id="lista-checkins"></div>
+    </section>
+
+    <section data-panel="equipamentos" hidden>
+      <h2>Equipamentos</h2>
+      <form id="form-equipamento" class="inline">
+        <input name="nome" placeholder="Nome" required>
+        <input name="patrimonio" placeholder="Patrimônio" required>
+        <input name="tipo" placeholder="Tipo">
+        <input name="local" placeholder="Local">
+        <button>Cadastrar equipamento</button>
+      </form>
+      <div id="lista-equipamentos"></div>
+    </section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
